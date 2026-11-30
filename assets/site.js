@@ -37,3 +37,27 @@
     });
   });
 })();
+
+// No orphans: keep the last two words of every paragraph, title and caption together.
+(function () {
+  var sel = 'p, h1, h2, h3, li, dd, dt, figcaption, td, th, div, span';
+  var blockish = /^(block|flex|grid|list-item|table)/;
+  document.querySelectorAll(sel).forEach(function (el) {
+    if (el.closest('nav') || el.textContent.trim().split(/\s+/).length < 3) return;
+    for (var k = 0; k < el.children.length; k++) {
+      if (blockish.test(getComputedStyle(el.children[k]).display)) return;
+    }
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    var seenText = false;
+    for (var i = nodes.length - 1; i >= 0; i--) {
+      var t = nodes[i].data, end = t.length;
+      while (end > 0 && /\s/.test(t[end - 1])) end--;
+      if (end === 0) { if (seenText) { nodes[i].data = t.replace(/\s+$/, ' '); return; } continue; }
+      var j = t.lastIndexOf(' ', end - 1);
+      if (seenText && /\s$/.test(t)) { nodes[i].data = t.replace(/\s+$/, ' '); return; }
+      if (j > 0) { nodes[i].data = t.slice(0, j) + ' ' + t.slice(j + 1); return; }
+      seenText = true;
+    }
+  });
+})();
