@@ -257,7 +257,7 @@ html { cursor: auto !important; }
 a, button, summary, label, [role=button] { cursor: pointer !important; }
 .sel, .hn { display: none !important; }
 
-/* A colophon at the end of every page, the way a book ends with a note on how it was made */
+/* A colophon at the end of every page, like the note that ends a book */
 .colophon {
   margin: 28px auto 0;
   max-width: 36em;
