@@ -85,11 +85,17 @@ div[style*="repeat(4,1fr)"]{grid-template-columns:repeat(2,1fr)!important}
 .ch-t tbody tr:last-child th,.ch-t tbody tr:last-child td{border-bottom:0}
 .ch-t td{color:#3E3A34}
 @media (max-width:600px){.ch-t th,.ch-t td{padding:10px 4px}.ch-t thead th{font-size:10px;letter-spacing:.02em}}
-.reels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.reel{margin:0;display:flex;flex-direction:column;gap:8px}
-.reel video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#E9E1D2;border:1px solid #D5D1C0}
+.reels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.reel{margin:0;display:flex;flex-direction:column;gap:10px}
+.rp{position:relative;display:block;width:100%;padding:0;border:0;background:none;border-radius:10px;overflow:hidden}
+.rp video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#E9E1D2}
+.pl{position:absolute;left:10px;bottom:10px;width:32px;height:32px;border-radius:50%;background:rgba(248,248,237,.92);transition:opacity .2s,transform .2s}
+.pl::after{content:"";position:absolute;left:12px;top:10px;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #2D2A25}
+.rp:hover .pl{transform:scale(1.08)}
+.rp.on .pl{opacity:0}
+.rp:focus-visible{outline:2px solid #B54329;outline-offset:3px}
 .reel figcaption{font-size:13px;color:#6B665E;line-height:1.35}
-@media (max-width:700px){.reels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}.reels::-webkit-scrollbar{display:none}.reel{flex:0 0 42%;scroll-snap-align:start}}
 </style>
 <link rel="stylesheet" href="/assets/garden.css">
 </head>
@@ -138,8 +144,7 @@ div[style*="repeat(4,1fr)"]{grid-template-columns:repeat(2,1fr)!important}
 <p class="p" style="margin:0">I came up with the ideas, pitched the hooks and helped write the scripts. She helped film and told me what to change, and I did all the editing.</p></section>
 
 <section id="wk" style="display:flex;flex-direction:column;gap:24px"><div class="ey">What I made</div>
-<div class="reels"><figure class="reel"><video src="/assets/video/td-collab.mp4" poster="/assets/img/td-collab-poster.webp" controls playsinline preload="none" aria-label="A new collab alert: two enamel pins assembled into bolo ties."></video><figcaption>Collab alert</figcaption></figure><figure class="reel"><video src="/assets/video/td-hat-rack.mp4" poster="/assets/img/td-hat-rack-poster.webp" controls playsinline preload="none" aria-label="Building a hat rack for the pop-up shop."></video><figcaption>Make a hat rack</figcaption></figure><figure class="reel"><video src="/assets/video/td-quilt.mp4" poster="/assets/img/td-quilt-poster.webp" controls playsinline preload="none" aria-label="Assembling new quilt bolo ties on the cutting mat."></video><figcaption>Quilt bolo ties</figcaption></figure><figure class="reel"><video src="/assets/video/td-picture-frame.mp4" poster="/assets/img/td-picture-frame-poster.webp" controls playsinline preload="none" aria-label="A video asking viewers to choose between picture frame bolos and picture frame pins."></video><figcaption>Bolos or pins?</figcaption></figure><figure class="reel"><video src="/assets/video/td-bloopers.mp4" poster="/assets/img/td-bloopers-poster.webp" controls playsinline preload="none" aria-label="The owner laughing through outtakes in the shop."></video><figcaption>Bloopers</figcaption></figure></div>
-<p class="cap" style="margin:0">Press play for sound.</p>
+<div class="reels"><figure class="reel"><button class="rp" type="button"><video src="/assets/video/td-collab.mp4" poster="/assets/img/td-collab-poster.webp" playsinline preload="none" aria-label="A new collab alert: two enamel pins assembled into bolo ties."></video><span class="pl" aria-hidden="true"></span></button><figcaption>Collab alert</figcaption></figure><figure class="reel"><button class="rp" type="button"><video src="/assets/video/td-hat-rack.mp4" poster="/assets/img/td-hat-rack-poster.webp" playsinline preload="none" aria-label="Building a hat rack for the pop-up shop."></video><span class="pl" aria-hidden="true"></span></button><figcaption>Make a hat rack</figcaption></figure><figure class="reel"><button class="rp" type="button"><video src="/assets/video/td-quilt.mp4" poster="/assets/img/td-quilt-poster.webp" playsinline preload="none" aria-label="Assembling new quilt bolo ties on the cutting mat."></video><span class="pl" aria-hidden="true"></span></button><figcaption>Quilt bolo ties</figcaption></figure><figure class="reel"><button class="rp" type="button"><video src="/assets/video/td-picture-frame.mp4" poster="/assets/img/td-picture-frame-poster.webp" playsinline preload="none" aria-label="A video asking viewers to choose between picture frame bolos and picture frame pins."></video><span class="pl" aria-hidden="true"></span></button><figcaption>Bolos or pins?</figcaption></figure><figure class="reel"><button class="rp" type="button"><video src="/assets/video/td-bloopers.mp4" poster="/assets/img/td-bloopers-poster.webp" playsinline preload="none" aria-label="The owner laughing through outtakes in the shop."></video><span class="pl" aria-hidden="true"></span></button><figcaption>Bloopers</figcaption></figure></div>
 </section>
 
 <section id="te" style="display:flex;flex-direction:column;gap:18px"><div class="ey">What I tested</div>
@@ -164,5 +169,10 @@ div[style*="repeat(4,1fr)"]{grid-template-columns:repeat(2,1fr)!important}
 </div>
 </div>
 <script src="/assets/site.js" defer></script>
+<script>
+document.querySelectorAll('.rp').forEach(function(b){var v=b.querySelector('video');b.setAttribute('aria-label','Play '+v.getAttribute('aria-label'));
+b.addEventListener('click',function(){if(v.paused){document.querySelectorAll('.rp video').forEach(function(o){if(o!==v)o.pause()});v.play()}else v.pause()});
+v.addEventListener('play',function(){b.classList.add('on')});v.addEventListener('pause',function(){b.classList.remove('on')});v.addEventListener('ended',function(){b.classList.remove('on')});});
+</script>
 </body>
 </html>
