@@ -96,6 +96,11 @@ div[style*="repeat(4,1fr)"]{grid-template-columns:repeat(2,1fr)!important}
 .rp:focus-visible{outline:2px solid #B54329;outline-offset:3px}
 .reel figcaption{font-size:13px;color:#6B665E;line-height:1.35}
 @media (max-width:700px){.reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}.reels::-webkit-scrollbar{display:none}.reel{flex:0 0 42%;scroll-snap-align:start}}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+.ba figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.ba img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #D5D1C0}
+.ba figcaption{font-size:13px;color:#6B665E}
+@media (max-width:700px){.ba{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="/assets/garden.css">
 </head>
@@ -126,7 +131,8 @@ div[style*="repeat(4,1fr)"]{grid-template-columns:repeat(2,1fr)!important}
 
 <section id="ch" style="display:flex;flex-direction:column;gap:14px"><div class="ey">The challenge</div>
 <p class="p" style="font-size:20px;margin:0">Tiny Deer Studio makes bolo ties, mobiles, pins and more. The holiday season was packed: a pop-up shop, a feature at Adobe MAX, two markets and the big shopping days. The goal was awareness and new customers among millennial women in Portland, so people would know who’s behind Tiny Deer Studio, that it does many things, and where to find it.</p>
-<p class="p" style="margin:0">With that many events, the feed could easily look like a list of unrelated dates, and someone new wouldn’t know what Tiny Deer Studio is.</p></section>
+<p class="p" style="margin:0">With that many events, the feed could easily look like a list of unrelated dates, and someone new wouldn’t know what Tiny Deer Studio is.</p>
+<div class="ba"><figure><img loading="lazy" decoding="async" src="/assets/img/td-grid-before.webp" alt="The Tiny Deer Studio Instagram grid before the season."><figcaption>Before, at 21.8K followers</figcaption></figure><figure><img loading="lazy" decoding="async" src="/assets/img/td-grid-after.webp" alt="The Tiny Deer Studio Instagram grid after the season’s videos."><figcaption>After, at 22K followers</figcaption></figure></div></section>
 
 <section id="st" style="display:flex;flex-direction:column;gap:18px"><div class="ey">The strategy</div>
 <p class="p" style="margin:0">People buy from makers they feel they know, so the strategy was to make Jess the brand: lead with who she is before what’s for sale.</p>
