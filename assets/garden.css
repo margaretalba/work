@@ -252,9 +252,7 @@ a:focus-visible { outline: 1px solid var(--g-rust) !important; outline-offset: 3
   .wrap > div:has(> h1.bd) > p { font-size: 18px !important; }
 }
 
-/* ---- Less Figma: plain cursor, no selection boxes, no comment pin ---- */
-html { cursor: auto !important; }
-a, button, summary, label, [role=button] { cursor: pointer !important; }
+/* ---- Less Figma: no selection boxes, no comment pin (the Figma cursor stays) ---- */
 .sel, .hn { display: none !important; }
 
 /* A colophon at the end of every page, like the note that ends a book */
