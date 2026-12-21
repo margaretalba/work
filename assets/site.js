@@ -61,3 +61,22 @@
     }
   });
 })();
+
+// Homepage cards rise in as they scroll into view. Cards side by side start a beat apart.
+(function () {
+  var html = document.documentElement;
+  if (!html.classList.contains('rv')) return;
+  window.__rv = 1;
+  var cards = [].slice.call(document.querySelectorAll('#work .fr'));
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var c = e.target, i = cards.indexOf(c), prev = cards[i - 1];
+      var beside = prev && Math.abs(prev.offsetTop - c.offsetTop) < 4;
+      c.style.setProperty('--d', beside ? '.14s' : '0s');
+      c.classList.add('in');
+      io.unobserve(c);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  cards.forEach(function (c) { io.observe(c); });
+})();

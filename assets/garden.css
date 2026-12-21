@@ -324,3 +324,18 @@ div[style*="position:sticky;bottom:20px"] { position: static !important; margin-
    (assets/site.js also ties the last two words together) */
 h1, h2, h3, .nt { text-wrap: balance; }
 p, li, dd, figcaption, td, .cap { text-wrap: pretty; }
+
+/* ---- Homepage cards: each one rises in as it scrolls into view, and its image settles from a slight zoom.
+   On hover the image drifts in a touch. Only runs when JavaScript adds .rv and motion is allowed. ---- */
+#work .ph { overflow: hidden; }
+#work .ph img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1), opacity .4s ease; }
+.fr:hover .ph img { opacity: 1; transform: scale(1.025); }
+html.rv #work .fr { animation: none; opacity: 0; transform: translateY(28px);
+  transition: opacity .9s ease var(--d, 0s), transform 1.1s cubic-bezier(.2,.7,.2,1) var(--d, 0s); }
+html.rv #work .fr .ph img { transform: scale(1.06); transition: transform 1.6s cubic-bezier(.2,.7,.2,1) var(--d, 0s), opacity .4s ease; }
+html.rv #work .fr.in { opacity: 1; transform: none; }
+html.rv #work .fr.in .ph img { transform: none; }
+html.rv #work .fr.in:hover .ph img { transform: scale(1.025); transition: transform 1.2s cubic-bezier(.2,.7,.2,1), opacity .4s ease; }
+@media (prefers-reduced-motion: reduce) {
+  #work .ph img, html.rv #work .fr, html.rv #work .fr .ph img { transition: none !important; transform: none !important; opacity: 1 !important; }
+}
